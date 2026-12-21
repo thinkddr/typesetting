@@ -4,6 +4,7 @@ package opentype
 
 import (
 	"bytes"
+	crand "crypto/rand"
 	"math/rand"
 	"testing"
 
@@ -19,7 +20,7 @@ func TestParseCrashers(t *testing.T) {
 	for range [50]int{} {
 		L := rand.Intn(100)
 		input := make([]byte, L)
-		rand.Read(input)
+		crand.Read(input)
 
 		_, err = NewLoader(bytes.NewReader(input))
 		tu.Assert(t, err != nil)

@@ -2,6 +2,7 @@ package fontscan
 
 import (
 	"bytes"
+	crand "crypto/rand"
 	"encoding/binary"
 	"fmt"
 	"io"
@@ -100,7 +101,7 @@ func TestSerializeDeserialize(t *testing.T) {
 
 func randomBytes() []byte {
 	out := make([]byte, 1000)
-	rand.Read(out)
+	crand.Read(out)
 	return out
 }
 
